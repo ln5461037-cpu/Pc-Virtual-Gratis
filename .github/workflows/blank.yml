@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>PC Virtual</title>
+<style>
+body{margin:0;background:#0875ad;color:white;font-family:Arial}
+#desktop{height:90vh;padding:20px}
+.app{display:inline-block;padding:20px;cursor:pointer}
+#bar{background:#222;padding:15px;position:fixed;bottom:0;width:100%}
+#window{background:white;color:black;padding:20px;margin:30px;display:none;border-radius:10px}
+button{padding:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="desktop">
+<h2>💻 Meu Computador</h2>
+<div class="app" onclick="abrir('Arquivos')">📁 Arquivos</div>
+<div class="app" onclick="abrir('Internet')">🌐 Internet</div>
+<div class="app" onclick="abrir('Notas')">📝 Notas</div>
+<div class="app" onclick="abrir('Calculadora')">🧮 Calculadora</div>
+<div class="app" onclick="abrir('Configurações')">⚙️ Configurações</div>
+</div>
+<div id="bar">
+<button onclick="abrir('Iniciar')">⊞ Iniciar</button>
+<span id="hora"></span>
+</div>
+<div id="window">
+<button onclick="fechar()">✖ Fechar</button>
+<h2 id="titulo"></h2>
+<div id="conteudo"></div>
+</div>
+<script>
+function abrir(nome){
+let w=document.getElementById('window');
+let c=document.getElementById('conteudo');
+document.getElementById('titulo').innerText=nome;
+w.style.display='block';
+if(nome==='Notas'){
+c.innerHTML='<textarea placeholder="Escreva aqui..." rows="10"></textarea>';
+}else if(nome==='Calculadora'){
+c.innerHTML='<input id="num" placeholder="Ex: 5+5"><button onclick="calc()">=</button><p id="res"></p>';
+}else if(nome==='Internet'){
+c.innerHTML='<h3>Navegador Virtual</h3><p>Internet simulada</p>';
+}else if(nome==='Arquivos'){
+c.innerHTML='<p>📄 Documento.txt</p><p>🖼️ Imagem.png</p>';
+}else{
+c.innerHTML='<h3>Bem-vindo ao PC Virtual!</h3>';
+}
+}
+function calc(){
+try{document.getElementById('res').innerText=eval(document.getElementById('num').value)}
+catch{document.getElementById('res').innerText='Erro'}
+}
+function fechar(){document.getElementById('window').style.display='none'}
+function atualizar(){
+document.getElementById('hora').innerText=new Date().toLocaleTimeString();
+}
+setInterval(atualizar,1000);
+atualizar();
+</script>
+</body>
+</html>
